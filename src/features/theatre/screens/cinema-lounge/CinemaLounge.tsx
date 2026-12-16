@@ -1,4 +1,4 @@
-
+import React from 'react'
 import { useMemo, useState, type FormEvent } from 'react'
 import {
   AudioLines,
@@ -15,6 +15,7 @@ import {
 import AuditoriumScene from './AuditoriumScene'
 import { useAuditoriums } from './useAuditorium'
 import type { Auditorium, AuditoriumFilter } from './types'
+// const [deleteNotice, setDeleteNotice] = useState('')
 
 import './cinema-lounge.css'
 
@@ -27,6 +28,7 @@ const filters: { id: AuditoriumFilter; label: string }[] = [
 
 interface Props {
   onViewSeatMap: (auditorium: Auditorium) => void
+  onBookShowtime: (auditorium: Auditorium) => void
 }
 
 const initialForm = {
@@ -41,7 +43,7 @@ const initialForm = {
 const inputClass =
   'w-full rounded-lg border border-cine-border bg-cine-bg px-3 py-2.5 text-sm text-white outline-none focus:border-[#ff315f]'
 
-export default function CinemaLounge({ onViewSeatMap }: Props) {
+export default function CinemaLounge({ onViewSeatMap, onBookShowtime }: Props) {
   const {
     auditoriums,
     loading,
@@ -49,6 +51,7 @@ export default function CinemaLounge({ onViewSeatMap }: Props) {
     addAuditorium,
     deleteAuditorium,
   } = useAuditoriums()
+    const [deleteNotice, setDeleteNotice] = useState('')
 
   const [filter, setFilter] = useState<AuditoriumFilter>('all')
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -99,19 +102,25 @@ export default function CinemaLounge({ onViewSeatMap }: Props) {
     setDeleting(true)
     setDeleteError('')
 
-    try {
-      await deleteAuditorium(selectedAuditorium.id)
-      setSelectedId(null)
-      setShowDeleteModal(false)
-    } catch (err) {
-      setDeleteError(
-        err instanceof Error
-          ? err.message
-          : 'Unable to delete this auditorium.'
-      )
-    } finally {
-      setDeleting(false)
-    }
+try {
+  const result = await deleteAuditorium(selectedAuditorium.id)
+
+  if (result.action === 'deleted') {
+    setSelectedId(null)
+  } else {
+    setDeleteNotice(
+      `${selectedAuditorium.name} was deactivated. Its ${result.preserved_shows} historical show(s) have been preserved.`
+    )
+  }
+
+  setShowDeleteModal(false)
+} catch (err) {
+  setDeleteError(
+    err instanceof Error
+      ? err.message
+      : 'Unable to process auditorium deletion.'
+  )
+}
   }
 
   async function handleAddAuditorium(event: FormEvent<HTMLFormElement>) {
@@ -233,6 +242,24 @@ export default function CinemaLounge({ onViewSeatMap }: Props) {
         </div>
       </div>
 
+          
+      {deleteNotice && (
+  <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/10 p-3 text-xs text-emerald-300">
+    <div className="flex items-center justify-between gap-3">
+      <span>{deleteNotice}</span>
+
+      <button
+        type="button"
+        onClick={() => setDeleteNotice('')}
+        className="shrink-0 underline"
+      >
+        Dismiss
+      </button>
+    </div>
+  </div>
+)}
+
+
       <div className="cinema-scene-wrap">
         <AuditoriumScene
           auditoriums={visibleAuditoriums}
@@ -319,9 +346,9 @@ export default function CinemaLounge({ onViewSeatMap }: Props) {
           </button>
 
           <button
+            type="button"
             className="cinema-book-button"
-            disabled
-            title="Showtime booking will be connected in the scheduling integration"
+            onClick={() => onBookShowtime(selectedAuditorium)}
           >
             <Ticket size={15} />
             Book Showtime
@@ -355,7 +382,7 @@ export default function CinemaLounge({ onViewSeatMap }: Props) {
                   Delete {selectedAuditorium.name}?
                 </h2>
                 <p className="mt-1 text-xs leading-5 text-gray-400">
-                  This permanently removes this auditorium from the theatre. Its saved seat layout will also be deleted. This action cannot be undone.
+                  This will permanently remove the auditorium and its eligible draft shows if no historical shows exist. If historical shows exist, the auditorium will instead be deactivated.
                 </p>
               </div>
             </div>

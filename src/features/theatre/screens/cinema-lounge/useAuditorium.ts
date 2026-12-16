@@ -138,34 +138,51 @@ export function useAuditoriums() {
   }
 
   // Delete an auditorium belonging to the currently selected theatre.
-  const deleteAuditorium = async (auditoriumId: string) => {
-    if (!selectedTheatre?.id) {
-      throw new Error('Please select a theatre first.')
+
+const deleteAuditorium = async (auditoriumId: string) => {
+  if (!selectedTheatre?.id) {
+    throw new Error('Please select a theatre first.')
+  }
+
+  const { data, error: rpcError } = await supabase.rpc(
+    'delete_auditorium_safely',
+    {
+      p_screen_id: auditoriumId,
+      p_theatre_id: selectedTheatre.id,
     }
+  )
 
-    const { data, error: deleteError } = await supabase
-      .from('screens')
-      .delete()
-      .eq('id', auditoriumId)
-      .eq('theatre_id', selectedTheatre.id)
-      .select('id')
-      .maybeSingle()
+  if (rpcError) {
+    throw new Error(rpcError.message)
+  }
 
-    if (deleteError) {
-      throw new Error(deleteError.message)
-    }
+  const result = data as {
+    action: 'deleted' | 'deactivated'
+    auditorium_id: string
+    auditorium_name: string
+    deleted_draft_shows?: number
+    preserved_shows?: number
+    total_shows?: number
+    message: string
+  }
 
-    if (!data) {
-      throw new Error(
-        'Auditorium not found or you do not have permission to delete it.'
-      )
-    }
-
-    // screen_seat_layouts is deleted automatically through ON DELETE CASCADE.
+  if (result.action === 'deleted') {
     setAuditoriums((previous) =>
       previous.filter((item) => item.id !== auditoriumId)
     )
+  } else {
+    setAuditoriums((previous) =>
+      previous.map((item) =>
+        item.id === auditoriumId
+          ? { ...item, status: 'inactive' }
+          : item
+      )
+    )
   }
+
+  return result
+}
+
 
   return {
     auditoriums,

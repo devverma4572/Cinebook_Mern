@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 import CinemaLounge from './cinema-lounge/CinemaLounge'
 import ScreensSeatMap from './ScreensSeatMap'
@@ -35,6 +36,7 @@ function CinemaBrand({ onBack }: CinemaBrandProps) {
 }
 
 export default function ScreensSeatLayout() {
+  const navigate = useNavigate()
   const [showSeatMap, setShowSeatMap] = useState(false)
 
   const [selectedAuditorium, setSelectedAuditorium] =
@@ -72,6 +74,11 @@ export default function ScreensSeatLayout() {
         onViewSeatMap={(auditorium) => {
           setSelectedAuditorium(auditorium)
           setShowSeatMap(true)
+        }}
+        onBookShowtime={(auditorium) => {
+          navigate('/shows', {
+            state: { selectedScreenId: auditorium.id },
+          })
         }}
       />
     </div>
