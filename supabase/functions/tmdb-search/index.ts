@@ -111,24 +111,60 @@ Deno.serve(async (req: Request) => {
 
     const data = await tmdbResponse.json()
 
-    // Format results for CineBook
-    const movies = data.results.map((movie: any) => ({
-      tmdb_id: movie.id,
-      title: movie.title,
-      original_title: movie.original_title,
-      overview: movie.overview,
-      poster_path: movie.poster_path,
-      poster_url: movie.poster_path
-        ? `${TMDB_IMAGE_URL}${movie.poster_path}`
-        : null,
-      backdrop_path: movie.backdrop_path,
-      release_date: movie.release_date,
-      rating: movie.vote_average,
-      vote_count: movie.vote_count,
-      original_language: movie.original_language,
-      genre_ids: movie.genre_ids,
-      popularity: movie.popularity,
-    }))
+    // Fetch full movie details so CineBook receives runtime as well.
+    // Search results do not reliably include runtime; /movie/{id} does.
+    const movies = await Promise.all(
+      data.results.map(async (movie: any) => {
+        let runtime: number | null = null
+
+        try {
+          const detailsResponse = await fetch(
+            `${TMDB_BASE_URL}/movie/${movie.id}?language=en-US`,
+            {
+              method: 'GET',
+              headers: {
+                Authorization: `Bearer ${tmdbToken}`,
+                Accept: 'application/json',
+              },
+            }
+          )
+
+          if (detailsResponse.ok) {
+            const details = await detailsResponse.json()
+            runtime =
+              typeof details.runtime === 'number' && details.runtime > 0
+                ? details.runtime
+                : null
+          } else {
+            console.error(
+              `TMDB details request failed for movie ${movie.id}:`,
+              detailsResponse.status
+            )
+          }
+        } catch (detailsError) {
+          console.error(`Unable to fetch runtime for movie ${movie.id}:`, detailsError)
+        }
+
+        return {
+          tmdb_id: movie.id,
+          title: movie.title,
+          original_title: movie.original_title,
+          overview: movie.overview,
+          poster_path: movie.poster_path,
+          poster_url: movie.poster_path
+            ? `${TMDB_IMAGE_URL}${movie.poster_path}`
+            : null,
+          backdrop_path: movie.backdrop_path,
+          release_date: movie.release_date,
+          rating: movie.vote_average,
+          vote_count: movie.vote_count,
+          original_language: movie.original_language,
+          genre_ids: movie.genre_ids,
+          popularity: movie.popularity,
+          runtime,
+        }
+      })
+    )
 
     return new Response(
       JSON.stringify({

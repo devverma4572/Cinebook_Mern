@@ -15,6 +15,7 @@ export interface TMDBMovie {
   original_language: string
   genre_ids: number[]
   popularity: number
+  runtime: number | null
 }
 
 interface TMDBSearchResponse {

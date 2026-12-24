@@ -151,6 +151,7 @@ console.log('CineBook authentication diagnostic:', {
           vote_count: movie.vote_count ?? 0,
           original_language: movie.original_language || null,
           genre_ids: movie.genre_ids ?? [],
+          runtime: movie.runtime,
         }, { onConflict: 'tmdb_id' })
         .select('id')
         .single()
