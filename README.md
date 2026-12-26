@@ -269,35 +269,35 @@ The screenshots below were extracted from the screen recording supplied for this
 
 ### Theatre showcase
 
-![CineBook theatre showcase](docs/screenshots/theatre-showcase.jpg)
+[![CineBook theatre showcase](docs/screenshots/theatre-showcase.jpg)](https://drive.google.com/file/d/1GXX0X2xmMiwPZQ5LKXQwFOCzrNr6DzX2/view?usp=drive_link)
 
 ### Cinema Lounge
 
-![CineBook Cinema Lounge](docs/screenshots/cinema-lounge.jpg)
+[https://drive.google.com/file/d/1DVGDe7qOtCcRkYOn92PtMQj_NNybbPSE/view?usp=drive_link](https://drive.google.com/file/d/1DVGDe7qOtCcRkYOn92PtMQj_NNybbPSE/view?usp=drive_link)
 
 ### Auditorium seat-layout editor
 
-![CineBook seat-layout editor](docs/screenshots/seat-layout-editor.jpg)
+https://drive.google.com/file/d/1ciLJF7wqdNLkUnhWtmnsG6u_G92EyWFS/view?usp=drive_link
 
 ### Show scheduling
 
-![CineBook show scheduling](docs/screenshots/show-scheduling.jpg)
+https://drive.google.com/file/d/1Zwjy0Fiic3BoJRz47anQJp5p_l6xoNCz/view?usp=drive_link
 
 ### Movie management
 
-![CineBook movie management](docs/screenshots/movie-management.jpg)
+https://drive.google.com/file/d/1FyQwuOpZNFbojbqU9STWVRbvk07BMYVW/view?usp=sharing
 
 ### Booking management
 
-![CineBook booking management](docs/screenshots/booking-management.jpg)
+https://drive.google.com/file/d/1t9X9pMMQixoRB71m0wONP7xt4cbW3iC4/view?usp=drive_link
 
 ### Reports dashboard
 
-![CineBook reports dashboard](docs/screenshots/reports-dashboard.jpg)
+https://drive.google.com/file/d/1U-Z1H1HxyGCBrpmIMSUTmRdbWxhfMHOA/view?usp=drive_link
 
-**Project demonstration video:** [Add the public video URL here]
+**Project demonstration video:**
 
----
+https://drive.google.com/file/d/1kx_nn7zoD5n1wtBCzQIuE1IfLEfq4sIi/view?usp=drive_link
 
 ## 8. AI-Assisted Development Experience — Code0
 
