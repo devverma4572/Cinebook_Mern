@@ -269,35 +269,37 @@ The screenshots below were extracted from the screen recording supplied for this
 
 ### Theatre showcase
 
-[![CineBook theatre showcase](docs/screenshots/theatre-showcase.jpg)](https://drive.google.com/file/d/1GXX0X2xmMiwPZQ5LKXQwFOCzrNr6DzX2/view?usp=drive_link)
+<img src="https://drive.google.com/uc?export=view&id=1ABC123XYZ" width="700" alt="CineBook Theatre Showcase">
 
 ### Cinema Lounge
 
-[https://drive.google.com/file/d/1DVGDe7qOtCcRkYOn92PtMQj_NNybbPSE/view?usp=drive_link](https://drive.google.com/file/d/1DVGDe7qOtCcRkYOn92PtMQj_NNybbPSE/view?usp=drive_link)
+<img src="https://drive.google.com/uc?export=view&id=1DVGDe7qOtCcRkYOn92PtMQj_NNybbPSE" width="700" alt="Cinema Lounge">
 
 ### Auditorium seat-layout editor
 
-https://drive.google.com/file/d/1ciLJF7wqdNLkUnhWtmnsG6u_G92EyWFS/view?usp=drive_link
+<img src="https://drive.google.com/uc?export=view&id=1ciLJF7wqdNLkUnhWtmnsG6u_G92EyWFS" width="700" alt="Auditorium Seat Layout Editor">
 
 ### Show scheduling
 
-https://drive.google.com/file/d/1Zwjy0Fiic3BoJRz47anQJp5p_l6xoNCz/view?usp=drive_link
+<img src="https://drive.google.com/uc?export=view&id=1Zwjy0Fiic3BoJRz47anQJp5p_l6xoNCz" width="700" alt="Show Scheduling">
 
 ### Movie management
 
-https://drive.google.com/file/d/1FyQwuOpZNFbojbqU9STWVRbvk07BMYVW/view?usp=sharing
+<img src="https://drive.google.com/uc?export=view&id=1FyQwuOpZNFbojbqU9STWVRbvk07BMYVW" width="700" alt="Movie Management">
 
 ### Booking management
 
-https://drive.google.com/file/d/1t9X9pMMQixoRB71m0wONP7xt4cbW3iC4/view?usp=drive_link
+<img src="https://drive.google.com/uc?export=view&id=1t9X9pMMQixoRB71m0wONP7xt4cbW3iC4" width="700" alt="Booking Management">
 
 ### Reports dashboard
 
-https://drive.google.com/file/d/1U-Z1H1HxyGCBrpmIMSUTmRdbWxhfMHOA/view?usp=drive_link
+<img src="https://drive.google.com/uc?export=view&id=1U-Z1H1HxyGCBrpmIMSUTmRdbWxhfMHOA" width="700" alt="Reports Dashboard">
 
 **Project demonstration video:**
 
-https://drive.google.com/file/d/1kx_nn7zoD5n1wtBCzQIuE1IfLEfq4sIi/view?usp=drive_link
+<a href="https://drive.google.com/file/d/1kx_nn7zoD5n1wtBCzQIuE1IfLEfq4sIi/view?usp=drive_link" target="_blank">
+  <img src="https://img.shields.io/badge/Watch-CineBook%20Demo-red?style=for-the-badge&logo=google-drive" alt="Watch CineBook Demo Video">
+</a>
 
 ## 8. AI-Assisted Development Experience — Code0
 
